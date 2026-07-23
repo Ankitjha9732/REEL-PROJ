@@ -29,6 +29,17 @@ section{
     background-color: black;
     border-radius: 10px;
     margin: auto;
+    position: relative;
+}
+
+.reel-icon{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 4;
+    font-size: 24px;
+    pointer-events: none;
+    color: white;
 }
 
 .all-reels{
@@ -193,6 +204,19 @@ section{
     font-size: 90px;
     color: rgba(255, 46, 99, 0.95);
     text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.reel-timer{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 2px 6px;
+    z-index: 4;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
 }
 
 .spinner{

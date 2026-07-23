@@ -133,6 +133,8 @@ const html = reels.map(function (r) {
   return '<div class="reel" role="article" tabindex="-1">' +
     '<video autoplay muted loop playsinline preload="metadata" src="' + r.video + '"></video>' +
     '<div class="spinner"><i class="ri-loader-3-line"></i></div>' +
+    '<i class="ri-instagram-line reel-icon"></i>' +
+    '<span class="reel-timer">0:00</span>' +
     '<div class="bottom">' +
       '<div class="user">' +
         '<img src="' + r.userProfile + '" alt="' + r.username + '">' +
@@ -376,12 +378,34 @@ var observer = new IntersectionObserver(function (entries) {
   });
 }, { threshold: 0.4 });
 
+function setTimer(video) {
+  var timer = video.parentNode.querySelector('.reel-timer');
+  if (!timer || timer.dataset.set) return;
+  var d = video.duration;
+  if (isFinite(d) && d > 0) {
+    timer.dataset.total = d;
+    updateTimerDisplay(video);
+    timer.dataset.set = '1';
+  }
+}
+
+function updateTimerDisplay(video) {
+  var timer = video.parentNode.querySelector('.reel-timer');
+  if (!timer) return;
+  var total = parseFloat(timer.dataset.total);
+  if (!isFinite(total)) return;
+  var remaining = Math.max(0, total - video.currentTime);
+  var m = Math.floor(remaining / 60);
+  var s = Math.floor(remaining % 60);
+  timer.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+}
+
 var els = document.querySelectorAll('.reel video');
 els.forEach(function (video) {
   video.muted = true;
   video.volume = 0;
   observer.observe(video);
-  video.addEventListener('canplay', function () {
-    video.setAttribute('data-loaded', '');
-  });
+  video.addEventListener('loadedmetadata', function () { setTimer(video); video.setAttribute('data-loaded', ''); });
+  video.addEventListener('canplay', function () { setTimer(video); });
+  video.addEventListener('timeupdate', function () { updateTimerDisplay(video); });
 });
