@@ -4,6 +4,8 @@ An interactive prototype of the **Instagram Reels** experience, built with vanil
 
 **Live demo** → [reel-proj.vercel.app](https://reel-proj.vercel.app/)
 
+<p align="center"><img src="preview.png" alt="Reels prototype preview" width="330" /></p>
+
 ## ✨ Features
 
 - Full-screen vertical reel feed (mobile-style layout)
